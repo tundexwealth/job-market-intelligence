@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Job Market Intelligence</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body style="background-color: #E0E5E9;">
+
+    <div class="container py-5">
+
+        <header class="navbar navbar-expand-lg py-3 mb-4 border-bottom">
+            <a href="/"
+                class="navbar-brand d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
+                <svg class="bi me-2" width="40" height="32" aria-hidden="true">
+                    <use xlink:href="#bootstrap"></use>
+                </svg>
+                <span class="fs-4 fw-light fst-italic">Job Market Intelligence</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#pageNav"
+                aria-controls="pageNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="pageNav">
+                <ul class="navbar-nav nav-pills mb-2 mb-lg-0">
+                    <li class="nav-item"><a href="#" class="nav-link active" aria-current="page">Home</a></li>
+                    <li class="nav-item"><a href="#top_entry_level_roles" class="nav-link">Top paying roles</a></li>
+                    <li class="nav-item"><a href="#high_demand_entry_level_roles" class="nav-link">High-demand roles</a>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <div class="px-4 py-5 my-5 text-center bg-dark text-white rounded">
+            <h1 class="display-5 fw-bold">Explore Entry-Level Tech Opportunities</h1>
+            <div class="col-lg-8 mx-auto">
+                <p class="lead mb-4 text-white-75">Discover the highest-paying junior tech roles, trending skills, and
+                    market demand insights.</p>
+            </div>
+
+            <div class="row gx-3 gy-3 justify-content-center">
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div
+                        class="p-4 bg-white rounded shadow-sm text-dark h-100 d-flex flex-column justify-content-center align-items-center">
+                        <h2 class="mb-1" id="totalJobs"></h2>
+                        <p class="mb-0">Jobs Analyzed</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div
+                        class="p-4 bg-white rounded shadow-sm text-dark h-100 d-flex flex-column justify-content-center align-items-center">
+                        <h2 class="mb-1" id="average-entry-salary"></h2>
+                        <p class="mb-0">Average Entry Salary</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div
+                        class="p-4 bg-white rounded shadow-sm text-dark h-100 d-flex flex-column justify-content-center align-items-center">
+                        <h2 class="mb-1" id="highest-paying-role"></h2>
+                        <p class="mb-0">Highest Paying Role</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div
+                        class="p-4 bg-white rounded shadow-sm text-dark h-100 d-flex flex-column justify-content-center align-items-center">
+                        <h2 class="mb-1" id="top_skill"></h2>
+                        <p class="mb-0">Most In-Demand Skill</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <h3 id="top_entry_level_roles">Top Paying Entry-Level Roles</h3>
+
+        <!-- FILTER FORM -->
+        <form id="filterForm" class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <input type="text" id="location" class="form-control" placeholder="Enter location or 'all'">
+                <div class="form-text">Leave blank or enter "all" to search every location.</div>
+            </div>
+
+            <div class="col-md-4">
+                <select id="job_type" class="form-select">
+                    <option value="">All Job Types</option>
+                    <option value="full-time">Full-Time</option>
+                    <option value="contract">Contract</option>
+                    <option value="part-time">Part-Time</option>
+                    <option value="remote">Remote</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <button class="btn btn-primary w-100">
+                    Apply Filters
+                </button>
+            </div>
+
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered mt-3 mb-5">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Average Salary</th>
+                        <th>Demand</th>
+                    </tr>
+                </thead>
+
+                <tbody id="jobsTableBody"></tbody>
+
+            </table>
+        </div>
+
+        <div class="row">
+            <!-- SALARY CHART -->
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h4 class="mb-3">
+                        Top Paying Entry-Level Roles Chart
+                    </h4>
+
+                    <canvas id="salaryChart" height="200"></canvas>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SKILLS CHART -->
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h4 class="mb-3">
+                        Most In-Demand Entry-Level Skills
+                    </h4>
+
+                    <canvas id="skillsChart" height="200"></canvas>
+
+                </div>
+            </div>
+
+        </div>
+        </div>
+        <h3 id="high_demand_entry_level_roles">High-Demand Entry-Level Roles</h3>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Average Salary</th>
+                        <th>Demand</th>
+                    </tr>
+                </thead>
+                <tbody id="high-demand_jobs_body"></tbody>
+            </table>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm mb-4">
+
+                    <div class="card-body">
+
+                        <h4 class="mb-3">
+                            High-Demand Entry-Level Roles Chart
+                        </h4>
+
+                        <div style="height: 300px;">
+                            <canvas id="demandChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+            <p class="col-md-4 mb-0 text-body-secondary">© 2026 Job Market Intelligence, Inc</p> <a href="/"
+                class="col-md-4 d-flex align-items-center justify-content-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none"
+                aria-label="Bootstrap"> <svg class="bi me-2" width="40" height="32" aria-hidden="true">
+                    <use xlink:href="#bootstrap"></use>
+                </svg> </a>
+            <ul class="nav col-md-4 justify-content-end">
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Home</a></li>
+                <li class="nav-item"><a href="#top_entry_level_roles" class="nav-link px-2 text-body-secondary">Top
+                        paying
+                        roles</a></li>
+                <li class="nav-item"><a href="#high_demand_entry_level_roles"
+                        class="nav-link px-2 text-body-secondary">High-demand roles</a></li>
+
+            </ul>
+        </footer>
+
+    </div>
+
+
+    <!-- Load Chart.js library first -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

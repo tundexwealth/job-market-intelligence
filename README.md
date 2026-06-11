@@ -1,0 +1,1 @@
+This project is a Job Market Intelligence Platform using Flask, PostgreSQL, and Streamlit to analyze job trends and skill demand.

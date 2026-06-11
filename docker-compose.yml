@@ -1,0 +1,22 @@
+services:
+  backend:
+    image: job-backend
+    container_name: job-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend/scripts/db:/app/scripts/db
+
+  frontend:
+    image: job-frontend
+    container_name: job-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
